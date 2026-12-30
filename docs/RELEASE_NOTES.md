@@ -1,4 +1,4 @@
-# img2webp v2.0.0 — 专为网页设计师打造的本地批量图片格式转换工具
+# jpg2webp v2.0.0 — 专为网页设计师打造的本地批量图片格式转换工具
 
 无需配置运行环境、无需安装、单文件双击即用！专为网页设计切图、前端资源瘦身与素材整理优化。
 
@@ -12,7 +12,7 @@
 
 ## 📦 下载方式
 
-直接下载下方附件中的 **`img2webp.exe`**（单文件版）即可运行：
+直接下载下方附件中的 **`jpg2webp.exe`**（单文件版）即可运行：
 - Windows 10 (1803+) / Windows 11：自带环境，双击直接运行。
 - Windows 7 / 8 等旧系统：若提示缺少运行库，请安装 [Microsoft .NET Framework 4.8](https://dotnet.microsoft.com/zh-cn/download/dotnet-framework/net48)。
 

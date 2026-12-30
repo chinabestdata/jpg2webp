@@ -1,27 +1,27 @@
-# img2webp — 专为网页设计师打造的本地批量图片格式转换工具
+# jpg2webp — 专为网页设计师打造的本地批量图片格式转换工具
 
 > 一款基于 **.NET Framework 4.7.2** 与 **ImageMagick (Magick.NET)** 打造的 Windows 单文件桌面工具：支持单张、多选、整目录（含子目录）一键批量互转 **WebP / JPG**，开箱即用，告别在线压缩工具的隐私泄露、文件大小限制和目录打乱烦恼。
 
 <p align="center">
-  <img src="docs/poster.jpg" alt="img2webp 功能说明海报" width="460" />
+  <img src="docs/poster.jpg" alt="jpg2webp 功能说明海报" width="460" />
 </p>
 
 <p align="center">
-  <img src="docs/preview.png" alt="img2webp 软件界面预览" width="760" />
+  <img src="docs/preview.png" alt="jpg2webp 软件界面预览" width="760" />
 </p>
 
 ---
 
 ## 🎯 解决网页设计师的 6 大痛点
 
-| 痛点场景 | 传统方式的问题 | img2webp 的解决方案 |
+| 痛点场景 | 传统方式的问题 | jpg2webp 的解决方案 |
 | :--- | :--- | :--- |
 | **1. 整站切图体积太大，网页加载慢** | 网站数十上百张 Banner、产品图用 JPG/PNG，手动逐张导出 WebP 耗时耗力 | 支持**整个目录（含多级子目录）一键批量转 WebP**，瞬间大幅降低页面图片体积、提升首屏加载速度 |
 | **2. 多级目录切图后结构被打乱** | 常见批量工具把 `banner/a.png`、`icon/a.png` 全部平铺到一个文件夹，**同名文件互相覆盖** | 指定保存目录且包含子目录时，**完整保留原相对目录结构**；保存路径为空则保留在各自原目录 |
 | **3. 在线转换工具限制多、有隐私风险** | 网页版工具常限制每次数量/单张大小，且未上线商业设计稿需上传第三方服务器 | **100% 本地离线运算**，不限图片数量、不限大小、不经任何云端，商业设计稿与客户素材更安全 |
 | **4. 透明 PNG / WebP 转 JPG 变黑底** | 不少简易转换器直接丢弃 Alpha 通道，导致透明 Logo/抠图转 JPG 后背景变成一团黑 | 转 JPG 时自动检测透明通道并**填充纯白背景**，同时自动校正手机/相机照片的 **EXIF 旋转方向** |
 | **5. 替换格式后想清理旧图又怕误删** | 转换完成后手动一个个删旧图很累；全选删除又怕遇到空文件/损坏图没转成功就把原图删没了 | 提供**高亮醒目的“移入回收站”选项** + **高危大字弹窗二次确认**，且仅成功生成新图后才移入回收站，可随时还原 |
-| **6. 给客户或同事发工具太麻烦** | 传统工具带一堆 `.dll` 依赖包，少发一个文件就打不开 | **单文件 `img2webp.exe` 绿色运行**，所有依赖均已内置；新电脑缺少 `.NET 4.7.2+` 时会自动弹窗引导下载 |
+| **6. 给客户或同事发工具太麻烦** | 传统工具带一堆 `.dll` 依赖包，少发一个文件就打不开 | **单文件 `jpg2webp.exe` 绿色运行**，所有依赖均已内置；新电脑缺少 `.NET 4.7.2+` 时会自动弹窗引导下载 |
 
 ---
 
@@ -36,7 +36,7 @@
 
 ## 📖 使用说明
 
-1. **下载运行**：前往仓库右侧 [**Releases**](https://github.com/chinabestdata/jpg2webp/releases) 下载单文件 **`img2webp.exe`**，直接双击运行（Windows 10 1803+ / Windows 11 无需额外安装任何组件）。
+1. **下载运行**：前往仓库右侧 [**Releases**](https://github.com/chinabestdata/jpg2webp/releases) 下载单文件 **`jpg2webp.exe`**，直接双击运行（Windows 10 1803+ / Windows 11 无需额外安装任何组件）。
 2. **选择来源**：
    - 选择 **单个文件（可多选）** 或 **整个目录**，点击 `选择...` 选取；
    - 或者**直接把图片文件/文件夹拖入窗口**（程序会自动切换对应模式）。
@@ -62,8 +62,8 @@
 # 1. 通过 NuGet 还原 Magick.NET 依赖（若根目录已有相关 DLL 可跳过此步）：
 nuget install src/packages.config -OutputDirectory packages
 
-# 2. 执行编译脚本生成单文件 img2webp.exe：
-powershell -NoProfile -ExecutionPolicy Bypass -File src/build.ps1
+# 2. 执行编译脚本生成单文件 jpg2webp.exe：
+powershell -NoProfile -ExecutionPolicy Bypass -File src/build.ps1 -OutExe jpg2webp.exe
 ```
 
 也可直接用 Visual Studio 打开 [img2webp.sln](img2webp.sln) 进行调试与开发。
