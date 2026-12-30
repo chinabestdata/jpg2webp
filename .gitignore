@@ -1,1 +1,21 @@
+# Build outputs & Visual Studio artifacts
+bin/
+obj/
+src/bin/
+src/obj/
+.vs/
+packages/
+dist/
+release/
+*.user
+*.suo
+*.pdb
 
+# Compiled executables & third-party NuGet binaries (distributed via GitHub Releases)
+*.exe
+*.exe.config
+*.dll
+*.xml
+!src/packages.config
+!src/app.manifest
+!src/img2webp.csproj
