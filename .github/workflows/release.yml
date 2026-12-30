@@ -1,1 +1,42 @@
+name: Build and Release Single-File EXE
 
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup NuGet
+        uses: nuget/setup-nuget@v2
+
+      - name: Restore Magick.NET packages
+        run: nuget install src/packages.config -OutputDirectory packages
+
+      - name: Build single-file jpg2webp.exe
+        shell: powershell
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File src/build.ps1 -OutExe dist/jpg2webp.exe
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jpg2webp-windows-singlefile
+          path: dist/jpg2webp.exe
+
+      - name: Attach to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/jpg2webp.exe
+          generate_release_notes: true
